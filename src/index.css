@@ -478,6 +478,16 @@ body {
 
 .sal-chart-axis { color: var(--sal-muted); }
 
+/* Safari zooms the page when a focused field is smaller than 16px */
+@media (pointer: coarse) {
+  input:not([type='range']):not([type='checkbox']), select, textarea { font-size: 16px; }
+}
+
+/* iPhone date and time fields otherwise ignore their column width */
+input[type='date'], input[type='time'] { -webkit-appearance: none; appearance: none; min-width: 0; min-height: 2.25rem; }
+
+button { touch-action: manipulation; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

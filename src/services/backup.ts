@@ -1,4 +1,4 @@
-import { Capacitor } from '@capacitor/core';
+import { isAndroidApp, isIPhone } from '../utils/platform';
 import { APP_VERSION } from './updater';
 import { saveTextFile } from './nativeFileSaver';
 
@@ -82,7 +82,16 @@ export async function downloadBackup(
   const filename = `sal-${label}-${date}.txt`;
   const content = JSON.stringify(backup, null, 2);
 
-  if (Capacitor.isNativePlatform()) {
+  // iPhone: hand the file to the share sheet, where "Save to Files" lives.
+  if (isIPhone()) {
+    const file = new File([content], filename, { type: 'text/plain' });
+    if (navigator.canShare?.({ files: [file] })) {
+      await navigator.share({ files: [file] });
+      return;
+    }
+  }
+
+  if (isAndroidApp()) {
     await saveTextFile(filename, content);
     return;
   }

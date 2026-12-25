@@ -16,7 +16,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
     },
     {
       title: "A petal a day",
-      content: "Log your mood, sleep, movement, meds and goals. Each daily check-in opens a petal on your weekly flower."
+      content: "Log your mood, sleep, movement, meds, goals, brushing and flossing. Each daily check-in opens a petal on your weekly flower."
     },
     {
       title: "Let's get started!",
@@ -94,7 +94,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
         </div>
 
         <p className="text-center text-gray-400 text-sm mt-4">
-          Sal v1.0 — Your Wellness Companion
+          Sal — Your Wellness Companion
         </p>
       </div>
     </div>

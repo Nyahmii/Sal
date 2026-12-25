@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useLocalStorage } from './hooks/useLocalStorage';
-import { Page, UserProfile, DailyCheckIn, SleepLog, Goal, Hobby, Movement } from './types';
+import { Page, UserProfile, DailyCheckIn, SleepLog, Goal, Hobby, Movement, ToothLog } from './types';
 import Layout from './components/Layout';
 import Dashboard from './components/Dashboard';
 import GoalsPage from './components/GoalsPage';
@@ -9,10 +9,10 @@ import HistoryPage from './components/HistoryPage';
 import SettingsPage from './components/SettingsPage';
 import StatisticsPage from './components/StatisticsPage';
 import MedicationsPage from './components/MedicationsPage';
-import TrickLibraryPage from './components/TrickLibraryPage';
 import StatsPage from './components/StatsPage';
 import Onboarding from './components/Onboarding';
 import LockScreen from './components/LockScreen';
+import { TEETH_KEY } from './utils/teeth';
 import { syncWidget } from './services/widgetSync';
 
 type Freq = 'daily' | 'weekly' | 'biweekly' | 'monthly';
@@ -32,6 +32,8 @@ export default function App() {
   const [goals, setGoals] = useLocalStorage<Goal[]>('sal-goals', []);
   const [hobbies, setHobbies] = useLocalStorage<Hobby[]>('sal-hobbies', []);
   const [movements, setMovements] = useLocalStorage<Movement[]>('sal-movements', []);
+  const [teeth, setTeeth] = useLocalStorage<ToothLog[]>(TEETH_KEY, []);
+  const [, refreshDay] = useState(0);
   
   const [meds, setMeds] = useLocalStorage<Med[]>('sal-meds-v2', []);
   const [intakes, setIntakes] = useLocalStorage<Intake[]>('sal-intakes-v2', []);
@@ -45,7 +47,11 @@ export default function App() {
   // Keep the home-screen widget's snapshot fresh.
   useEffect(() => {
     void syncWidget();
-    const onVisibility = () => { void syncWidget(); };
+    const onVisibility = () => {
+      void syncWidget();
+      // The app can stay open overnight, so redraw with the right "today" on return.
+      if (document.visibilityState === 'visible') refreshDay((n) => n + 1);
+    };
     document.addEventListener('visibilitychange', onVisibility);
     return () => document.removeEventListener('visibilitychange', onVisibility);
   }, [currentPage, checkIns, meds, intakes]);
@@ -73,6 +79,8 @@ export default function App() {
             setSleepLogs={setSleepLogs}
             movements={movements}
             setMovements={setMovements}
+            teeth={teeth}
+            setTeeth={setTeeth}
             profileName={profile.name}
             meds={meds}
             setMeds={setMeds}
@@ -90,6 +98,7 @@ export default function App() {
             checkIns={checkIns}
             sleepLogs={sleepLogs}
             movements={movements}
+            teeth={teeth}
             goals={goals}
             hobbies={hobbies}
           />
@@ -105,8 +114,6 @@ export default function App() {
         );
       case 'meds':
         return <MedicationsPage />;
-      case 'tricks':
-        return <TrickLibraryPage />;
       case 'stats':
         return <StatsPage />;
       case 'settings':

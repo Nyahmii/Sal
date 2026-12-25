@@ -7,7 +7,7 @@ Everything lives <b>only on your device</b>: no accounts, no tracking, no AI. �
 
 <p align="center">
   <img src="docs/screenshots/home.png" width="240" alt="Home screen">
-  <img src="docs/screenshots/meds.png" width="240" alt="Medications">
+  <img src="docs/screenshots/stats.png" width="240" alt="Stats">
   <img src="docs/screenshots/night.png" width="240" alt="Night theme">
 </p>
 
@@ -16,7 +16,8 @@ Everything lives <b>only on your device</b>: no accounts, no tracking, no AI. �
 - 🤍 **Daily check-ins**: mood, energy, gratitude. Each one opens a petal on your weekly flower
 - 😴 **Sleep**, including interrupted nights
 - 🏃 **Movement**: walks, yoga, dance, stretching
-- 🎯 **Goals** and a nested **trick library**
+- 🎯 **Goals** with nested steps
+- 🪥 **Teeth**: brush twice, floss once, checked off each day
 - 💊 **Medications**: flexible schedules and refill tracking
 - 🍽️ **Recipes** (optional tab)
 - 📈 **Stats**
@@ -30,7 +31,20 @@ Teal, Blue, and Night (dark).
 
 Sal installs next to ROMO and keeps its own data. To bring yours over, export a backup in ROMO, then choose **Settings → Import Data** in Sal.
 
-## 📥 Download
+## 📱 Install on iPhone (made for iPhone 17)
+
+No Mac or App Store needed:
+
+1. On GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+2. Open **Actions → Publish iPhone web app → Run workflow**.
+3. On the iPhone, open `https://nyahmii.github.io/Sal/` in **Safari**.
+4. Tap **•••**, **Share**, **Add to Home Screen**, and leave **Open as Web App** on.
+
+Sal then opens full screen, works offline, and keeps its data on the phone. This version cannot send medication reminders.
+
+There is also an Xcode project in `ios/` for building a native app, which needs a Mac: `npm install && npm run build && npx cap sync ios && npx cap open ios`.
+
+## 📥 Android
 
 Get the APK from [Releases](https://github.com/Nyahmii/Sal/releases). Pushing a `v*` tag builds one automatically.
 

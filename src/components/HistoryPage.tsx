@@ -1,29 +1,32 @@
 import { useState } from 'react';
-import { DailyCheckIn, SleepLog, Movement, Goal, Hobby } from '../types';
+import { DailyCheckIn, SleepLog, Movement, Goal, Hobby, ToothLog } from '../types';
 import { format, parseISO } from 'date-fns';
-import { Clock, Heart, Moon, Zap, Target } from 'lucide-react';
+import { sleepHours } from '../utils/sleep';
+import { Clock, Heart, Moon, Zap, Target, Smile } from 'lucide-react';
 
 interface HistoryPageProps {
   checkIns: DailyCheckIn[];
   sleepLogs: SleepLog[];
   movements: Movement[];
+  teeth: ToothLog[];
   goals: Goal[];
   hobbies: Hobby[];
 }
 
-type HistoryTab = 'checkins' | 'sleep' | 'movement' | 'goals';
+type HistoryTab = 'checkins' | 'sleep' | 'movement' | 'teeth' | 'goals';
 
 const moodEmojis: Record<string, string> = {
   great: '😄', good: '😊', okay: '😐', low: '😔', bad: '😢'
 };
 
-export default function HistoryPage({ checkIns, sleepLogs, movements, goals }: HistoryPageProps) {
+export default function HistoryPage({ checkIns, sleepLogs, movements, teeth, goals }: HistoryPageProps) {
   const [activeTab, setActiveTab] = useState<HistoryTab>('checkins');
 
   const tabs: { key: HistoryTab; label: string; icon: typeof Heart; count: number }[] = [
     { key: 'checkins', label: 'Check-Ins', icon: Heart, count: checkIns.length },
     { key: 'sleep', label: 'Sleep', icon: Moon, count: sleepLogs.length },
     { key: 'movement', label: 'Movement', icon: Zap, count: movements.length },
+    { key: 'teeth', label: 'Teeth', icon: Smile, count: teeth.length },
     { key: 'goals', label: 'Goals', icon: Target, count: goals.length },
   ];
 
@@ -64,10 +67,11 @@ export default function HistoryPage({ checkIns, sleepLogs, movements, goals }: H
     return (
       <div className="space-y-3">
         {sleepLogs.map(sl => {
-          const [bh, bm] = sl.bedtime.split(':').map(Number);
-          const [wh, wm] = sl.wakeTime.split(':').map(Number);
-          let hours = (wh * 60 + wm - bh * 60 - bm) / 60;
-          if (hours < 0) hours += 24;
+          // Newer logs hold sleep blocks; older ones hold a single bedtime and wake time.
+          const blocks = sl.segments ?? [];
+          const bedtime = blocks[0]?.start ?? sl.bedtime ?? '–';
+          const wakeTime = blocks[blocks.length - 1]?.end ?? sl.wakeTime ?? '–';
+          const hours = sleepHours(sl);
 
           return (
             <div key={sl.id} className="bg-white rounded-xl p-4 border border-gray-100 shadow-sm">
@@ -78,11 +82,11 @@ export default function HistoryPage({ checkIns, sleepLogs, movements, goals }: H
               <div className="grid grid-cols-3 gap-3 text-center">
                 <div>
                   <p className="text-xs text-gray-400">Bedtime</p>
-                  <p className="font-medium text-gray-700">{sl.bedtime}</p>
+                  <p className="font-medium text-gray-700">{bedtime}</p>
                 </div>
                 <div>
                   <p className="text-xs text-gray-400">Wake</p>
-                  <p className="font-medium text-gray-700">{sl.wakeTime}</p>
+                  <p className="font-medium text-gray-700">{wakeTime}</p>
                 </div>
                 <div>
                   <p className="text-xs text-gray-400">Duration</p>
@@ -118,6 +122,27 @@ export default function HistoryPage({ checkIns, sleepLogs, movements, goals }: H
                 {m.notes && <p className="text-sm text-gray-500 mt-1">{m.notes}</p>}
               </div>
               <span className="text-lg font-bold text-teal-600">{m.duration}<span className="text-xs font-normal text-gray-400">min</span></span>
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  };
+
+  const renderTeeth = () => {
+    if (teeth.length === 0) return <EmptyState emoji="🪥" message="No brushing or flossing yet. Check it off on Home!" />;
+    const items = [['morning', 'Morning brush'], ['evening', 'Evening brush'], ['floss', 'Floss']] as const;
+    return (
+      <div className="space-y-3">
+        {teeth.map(t => (
+          <div key={t.date} className="bg-white rounded-xl p-4 border border-gray-100 shadow-sm">
+            <p className="text-sm text-gray-400 mb-2">{format(parseISO(t.date), 'EEEE, MMM d, yyyy')}</p>
+            <div className="flex flex-wrap gap-2">
+              {items.map(([key, label]) => (
+                <span key={key} className={`text-xs px-2 py-1 rounded-full ${t[key] ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-500'}`}>
+                  {t[key] ? '✓' : '○'} {label}
+                </span>
+              ))}
             </div>
           </div>
         ))}
@@ -177,6 +202,7 @@ export default function HistoryPage({ checkIns, sleepLogs, movements, goals }: H
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
+            aria-label={tab.label}
             className={`flex-1 flex items-center justify-center gap-1 py-2 rounded-lg text-xs font-medium transition ${
               activeTab === tab.key ? 'bg-white text-gray-800 shadow-sm' : 'text-gray-500'
             }`}
@@ -192,6 +218,7 @@ export default function HistoryPage({ checkIns, sleepLogs, movements, goals }: H
       {activeTab === 'checkins' && renderCheckIns()}
       {activeTab === 'sleep' && renderSleep()}
       {activeTab === 'movement' && renderMovement()}
+      {activeTab === 'teeth' && renderTeeth()}
       {activeTab === 'goals' && renderGoals()}
     </div>
   );

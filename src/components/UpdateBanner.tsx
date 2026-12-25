@@ -1,4 +1,5 @@
 import SalFace from './SalFace';
+import { isAndroidApp } from '../utils/platform';
 import { useEffect, useState } from 'react';
 import { Download, X } from 'lucide-react';
 import { checkForUpdate, downloadAndInstall, UpdateInfo } from '../services/updater';
@@ -9,8 +10,7 @@ export default function UpdateBanner() {
   const [hidden, setHidden] = useState(false);
   
   useEffect(() => {
-    const cap = (window as any).Capacitor;
-    if (!cap?.isNativePlatform?.()) return;
+    if (!isAndroidApp()) return;
     checkForUpdate()
       .then(u => setUpdate(u))
       .catch(err => console.warn('Update check skipped:', err.message));

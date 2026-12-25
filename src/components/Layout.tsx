@@ -1,7 +1,8 @@
 import SalFace from './SalFace';
 import { ReactNode, useEffect, useState } from 'react';
 import { Page } from '../types';
-import { Home, Target, ChefHat, Clock, Settings, Pill, ListTree, BarChart3 } from 'lucide-react';
+import { Home, Target, ChefHat, Clock, Settings, Pill, BarChart3 } from 'lucide-react';
+import InstallHint from './InstallHint';
 import UpdateBanner from './UpdateBanner';
 
 interface LayoutProps {
@@ -27,7 +28,6 @@ export default function Layout({ children, currentPage, setCurrentPage, profileN
   navItems.push(
     { page: 'history', label: 'History', icon: Clock },
     { page: 'stats', label: 'Stats', icon: BarChart3 },
-    { page: 'tricks', label: 'Tricks', icon: ListTree },
     { page: 'settings', label: 'Settings', icon: Settings },
   );
 
@@ -45,8 +45,7 @@ export default function Layout({ children, currentPage, setCurrentPage, profileN
         className="sal-status-scrim fixed top-0 left-0 right-0 z-[70]"
         style={{ height: 'var(--sal-safe-top)' }}
       />
-      <UpdateBanner />
-      <header className="sal-header sticky top-0 z-50">
+      <header className="sal-header sticky z-50" style={{ top: 'var(--sal-safe-top)' }}>
         <div className="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <SalFace size={38} />
@@ -58,18 +57,20 @@ export default function Layout({ children, currentPage, setCurrentPage, profileN
           </div>
         </div>
       </header>
+      <UpdateBanner />
+      <InstallHint />
 
       <main className="max-w-4xl mx-auto px-4 py-6 pb-32">
         {children}
       </main>
 
-      <nav style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }} className="sal-nav fixed bottom-0 left-0 right-0 border-t border-amber-100 z-50">
+      <nav style={{ paddingBottom: 'var(--sal-safe-bottom)' }} className="sal-nav fixed bottom-0 left-0 right-0 border-t border-amber-100 z-50">
         <div className="max-w-4xl mx-auto px-2 py-2 flex justify-around overflow-x-auto">
           {navItems.map(({ page, label, icon: Icon }) => (
             <button
               key={page}
               onClick={() => setCurrentPage(page)}
-              className={`flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl transition-all shrink-0 ${
+              className={`flex flex-col items-center gap-0.5 px-2 py-1.5 min-w-12 rounded-xl transition-all shrink-0 ${
                 currentPage === page ? 'text-amber-600 bg-amber-50' : 'text-gray-400 hover:text-gray-600'
               }`}
             >

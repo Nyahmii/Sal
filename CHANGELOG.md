@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0
+
+- Removed Tricks
+- Added daily brushing (twice) and flossing (once), with history and stats
+- Added an installable iPhone version sized for iPhone 17, plus an Xcode project
+- Fixed: opening Sleep in History crashed on logs made of sleep blocks, and Stats showed them as 0 hours
+- Fixed: the header slid under the status bar while scrolling
+
 ## 1.0.0
 
 Sal's first version, based on ROMO 1.10.5.

@@ -1,8 +1,9 @@
 import confetti from 'canvas-confetti';
 import SalFace from './SalFace';
+import TeethCard from './TeethCard';
 import FlowerWeek from './FlowerWeek';
 import { useState } from 'react';
-import type { DailyCheckIn, SleepLog, Movement } from '../types';
+import type { DailyCheckIn, SleepLog, Movement, ToothLog } from '../types';
 import { getDailyAffirmation } from '../data/affirmations';
 import { format } from 'date-fns';
 import { Moon, Heart, Zap, Pill, Check, Plus, Trash2 } from 'lucide-react';
@@ -24,6 +25,8 @@ interface DashboardProps {
   setSleepLogs: (value: SleepLog[] | ((prev: SleepLog[]) => SleepLog[])) => void;
   movements: Movement[];
   setMovements: (value: Movement[] | ((prev: Movement[]) => Movement[])) => void;
+  teeth: ToothLog[];
+  setTeeth: (value: ToothLog[] | ((prev: ToothLog[]) => ToothLog[])) => void;
   profileName: string;
   meds: Med[];
   setMeds: (m: Med[]) => void;
@@ -39,7 +42,7 @@ const moodEmojis = {
   bad: { emoji: '😢', label: 'Bad', color: 'bg-red-100 text-red-700 border-red-200' },
 };
 
-export default function Dashboard({ checkIns, setCheckIns, sleepLogs, setSleepLogs, movements, setMovements, profileName, meds, setMeds, intakes, setIntakes }: DashboardProps) {
+export default function Dashboard({ checkIns, setCheckIns, sleepLogs, setSleepLogs, movements, setMovements, teeth, setTeeth, profileName, meds, setMeds, intakes, setIntakes }: DashboardProps) {
   const [showCheckIn, setShowCheckIn] = useState(false);
   const [showSleep, setShowSleep] = useState(false);
   const [showMovement, setShowMovement] = useState(false);
@@ -250,6 +253,8 @@ export default function Dashboard({ checkIns, setCheckIns, sleepLogs, setSleepLo
           </div>
         </div>
       )}
+
+      <TeethCard teeth={teeth} setTeeth={setTeeth} />
 
       {/* Daily Check-In Section */}
       <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">

@@ -13,6 +13,7 @@ import {
   SalTheme,
   saveTheme,
 } from '../services/theme';
+import { isAndroidApp, isIPhone } from '../utils/platform';
 import { useState } from 'react';
 import { UserProfile, DailyCheckIn, SleepLog, Goal, Hobby, Movement } from '../types';
 import { Settings as SettingsIcon, User, Download, Upload, Trash2, AlertTriangle, Lock } from 'lucide-react';
@@ -85,6 +86,7 @@ export default function SettingsPage({ profile, setProfile, setCheckIns, setSlee
           ? backup.createdAt
           : backupDate.toLocaleString();
 
+        const iPhone = isIPhone();
         const confirmed = window.confirm(
           `Restore this Sal backup?
 
@@ -96,12 +98,15 @@ export default function SettingsPage({ profile, setProfile, setCheckIns, setSlee
           `Items: ${Object.keys(backup.storage).length}
 
 ` +
-          `Your current Sal data will be downloaded as a safety backup first.`,
+          (iPhone
+            ? 'This replaces what is in Sal now. If you want to keep that, cancel and use Export Data first.'
+            : 'Your current Sal data will be downloaded as a safety backup first.'),
         );
 
         if (!confirmed) return;
 
-        await downloadBackup(createBackup(), 'pre-restore-safety');
+        // iPhone only opens its save sheet straight after a tap, so it can't make this copy here.
+        if (!iPhone) await downloadBackup(createBackup(), 'pre-restore-safety');
         restoreBackup(backup);
 
         alert('Sal data restored successfully. The app will now reload. 🎉');
@@ -290,7 +295,7 @@ ${message}`);
         <h2 className="font-semibold text-red-600 flex items-center gap-2 mb-4"><AlertTriangle size={18} /> Danger Zone</h2>
         {showResetConfirm ? (
           <div className="space-y-3">
-            <p className="text-sm text-gray-600">This will permanently delete your profile, medications, medication history, check-ins, sleep logs, goals, tricks, recipes, activity data, preferences, and other local Sal data. Export a backup first if you may want to restore it.</p>
+            <p className="text-sm text-gray-600">This will permanently delete your profile, medications, medication history, check-ins, sleep logs, brushing and flossing, goals, recipes, activity data, preferences, and other local Sal data. Export a backup first if you may want to restore it.</p>
             <div className="flex gap-2">
               <button onClick={handleResetAll} className="flex-1 bg-red-500 text-white py-2 rounded-xl text-sm font-medium hover:bg-red-600 transition">Yes, Delete Everything</button>
               <button onClick={() => setShowResetConfirm(false)} className="flex-1 border border-gray-200 py-2 rounded-xl text-sm text-gray-600 hover:bg-gray-50 transition">Cancel</button>
@@ -317,7 +322,7 @@ ${message}`);
         </div>
       </div>
 
-      <UpdateChecker />
+      {isAndroidApp() && <UpdateChecker />}
     </div>
   );
 }

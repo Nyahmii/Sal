@@ -1,3 +1,4 @@
+import { isNative } from '../utils/platform';
 import { useState } from 'react';
 import { Pill, Plus, Trash2, Pencil, X, ChevronLeft, ChevronRight, Check } from 'lucide-react';
 
@@ -1087,6 +1088,7 @@ export default function MedicationsPage() {
               </button>
             </div>
 
+            {isNative() ? (
             <label className="flex items-center gap-2 text-sm text-gray-600">
               <input
                 type="checkbox"
@@ -1097,6 +1099,11 @@ export default function MedicationsPage() {
               />
               🔔 Reminder alarms (on phone)
             </label>
+            ) : (
+              <p className="text-sm text-gray-600 bg-gray-50 rounded-lg p-3">
+                🔔 This version of Sal can't send dose reminders. Set an alarm in your phone's Clock app instead.
+              </p>
+            )}
 
             <textarea
               value={form.note}

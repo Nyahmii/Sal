@@ -26,3 +26,9 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     <App />
   </React.StrictMode>
 );
+
+// Home Screen version: work offline, and ask the browser to keep the saved data.
+if (import.meta.env.PROD && !Capacitor.isNativePlatform() && window.isSecureContext && window.top === window.self) {
+  navigator.serviceWorker?.register('./sw.js').catch((error) => console.warn('Offline mode unavailable:', error));
+  navigator.storage?.persist?.().catch(() => undefined);
+}

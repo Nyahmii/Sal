@@ -81,6 +81,13 @@ export interface Recipe {
   emoji: string;
 }
 
+export interface ToothLog {
+  date: string;
+  morning: boolean;
+  evening: boolean;
+  floss: boolean;
+}
+
 export interface UserProfile {
   name: string;
   hasCompletedOnboarding: boolean;
@@ -96,4 +103,4 @@ export interface WeeklyGoal {
   weekStart: string;
 }
 
-export type Page = 'dashboard' | 'goals' | 'recipes' | 'history' | 'settings' | 'statistics' | 'meds' | 'tricks' | 'stats';
+export type Page = 'dashboard' | 'goals' | 'recipes' | 'history' | 'settings' | 'statistics' | 'meds' | 'stats';
