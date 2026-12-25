@@ -15,8 +15,8 @@ import LockScreen from './components/LockScreen';
 import { TEETH_KEY } from './utils/teeth';
 import { syncWidget } from './services/widgetSync';
 
-type Freq = 'daily' | 'weekly' | 'biweekly' | 'monthly';
-interface Med { id: string; name: string; emoji: string; dose: string; pillsLeft: number | null; refillAt: number; start: string; end: string; freq: Freq; times: string[]; weekdays: number[]; monthDay: number; remind: boolean; note: string; }
+type Freq = 'daily' | 'weekly' | 'biweekly' | 'monthly' | 'interval';
+interface Med { id: string; name: string; emoji: string; dose: string; pillsLeft: number | null; refillAt: number; start: string; end: string; freq: Freq; times: string[]; weekdays: number[]; monthDay: number; intervalDays?: number; remind: boolean; note: string; }
 interface Intake { medId: string; date: string; time: string; status: 'taken' | 'skipped'; note: string; }
 
 export default function App() {
