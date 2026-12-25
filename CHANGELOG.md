@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.2.0
+
+### Added
+- Encrypted backups (AES-256), opened with a password you choose
+- Fingerprint or face unlock, next to the PIN
+- Backup reminders: weekly, monthly or never
+- "Undo last restore", available for 7 days
+
+### Changed
+- The PIN is stored as a salted hash, not as readable text. An existing PIN keeps working
+- Five wrong PINs start a wait, which grows with each further try
+- The app locks again after a minute in the background, and keeps a half-written entry
+- Backups no longer include the PIN
+- Android's cloud backup is turned off for the app, so entries stay on the phone. Moving directly to a new phone still works on Android 12 and newer
+
+### Fixed
+- Medications set to "every X days" were missing from Home, Stats and the widget
+- The day streak no longer drops to 0 each morning
+
 ## 1.1.0
 
 - Removed Tricks

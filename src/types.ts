@@ -92,7 +92,6 @@ export interface UserProfile {
   name: string;
   hasCompletedOnboarding: boolean;
   theme: 'light' | 'dark';
-  pin?: string;
 }
 
 export interface WeeklyGoal {

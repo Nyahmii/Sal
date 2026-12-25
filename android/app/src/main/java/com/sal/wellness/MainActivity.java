@@ -12,6 +12,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(SalFileSaverPlugin.class);
+        registerPlugin(SalBiometricPlugin.class);
         super.onCreate(savedInstanceState);
 
     }

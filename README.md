@@ -21,7 +21,7 @@ Everything lives <b>only on your device</b>: no accounts, no tracking, no AI. �
 - 💊 **Medications**: flexible schedules and refill tracking
 - 🍽️ **Recipes** (optional tab)
 - 📈 **Stats**
-- 🔐 Optional PIN, plus backup and restore
+- 🔐 Optional PIN with Face ID or fingerprint, plus encrypted backups
 
 ## 🎨 Themes
 

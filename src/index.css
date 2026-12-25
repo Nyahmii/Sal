@@ -491,3 +491,9 @@ button { touch-action: manipulation; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Filled buttons keep a deep colour behind white text at night. */
+:root[data-sal-theme='night'] .text-white.bg-teal-600 { background-color: #1b7494; }
+:root[data-sal-theme='night'] .text-white.bg-indigo-500 { background-color: #5266bd; }
+:root[data-sal-theme='night'] .text-white.bg-red-500 { background-color: #c24a4a; }
+:root[data-sal-theme='night'] .text-white.bg-amber-500 { background-color: #1c7f8b; }

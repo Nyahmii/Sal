@@ -1,6 +1,6 @@
 import { Browser } from '@capacitor/browser';
 
-export const APP_VERSION = '1.1.0';
+export const APP_VERSION = '1.2.0';
 
 const REPO = 'Nyahmii/Sal';
 const API_ROOT = ['https:', '', 'api.github.com'].join('/');
