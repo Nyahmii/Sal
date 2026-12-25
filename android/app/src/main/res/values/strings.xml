@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Sal</string>
+    <string name="title_activity_main">Sal</string>
+    <string name="package_name">com.sal.wellness</string>
+    <string name="custom_url_scheme">com.sal.wellness</string>
+</resources>

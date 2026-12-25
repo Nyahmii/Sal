@@ -1,0 +1,14 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:padding="12dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Sal today" android:textColor="#0b6670" android:textStyle="bold" android:textSize="14sp" />
+    <TextView android:id="@+id/widget_goals" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:text="Open Sal to sync 🤍" android:textColor="#173b49" android:textSize="13sp" android:gravity="top" android:layout_marginTop="6dp" />
+    <TextView android:id="@+id/widget_footer" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Sal" android:textColor="#4f6f7c" android:textSize="11sp" />
+</LinearLayout>

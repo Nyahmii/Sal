@@ -1,0 +1,79 @@
+# 🤍 Sal
+
+<p align="center"><img src="src/assets/sal.svg" width="160" alt="Sal, a smiling white flower"></p>
+
+<p align="center"><i>A simple wellness companion in teal, blue, and white flowers, and the sibling of <a href="https://github.com/Nyahmii/Romoo">ROMO</a>.<br>
+Everything lives <b>only on your device</b>: no accounts, no tracking, no AI. 🤍</i></p>
+
+<p align="center">
+  <img src="docs/screenshots/home.png" width="240" alt="Home screen">
+  <img src="docs/screenshots/meds.png" width="240" alt="Medications">
+  <img src="docs/screenshots/night.png" width="240" alt="Night theme">
+</p>
+
+## ✨ What Sal does
+
+- 🤍 **Daily check-ins**: mood, energy, gratitude. Each one opens a petal on your weekly flower
+- 😴 **Sleep**, including interrupted nights
+- 🏃 **Movement**: walks, yoga, dance, stretching
+- 🎯 **Goals** and a nested **trick library**
+- 💊 **Medications**: flexible schedules and refill tracking
+- 🍽️ **Recipes** (optional tab)
+- 📈 **Stats**
+- 🔐 Optional PIN, plus backup and restore
+
+## 🎨 Themes
+
+Teal, Blue, and Night (dark).
+
+## 🦦 Coming from ROMO?
+
+Sal installs next to ROMO and keeps its own data. To bring yours over, export a backup in ROMO, then choose **Settings → Import Data** in Sal.
+
+## 📥 Download
+
+Get the APK from [Releases](https://github.com/Nyahmii/Sal/releases). Pushing a `v*` tag builds one automatically.
+
+## 🛠️ Build It Yourself
+
+**You need:** Node.js 22+, Android Studio (with JDK 21), Git.
+
+```bash
+git clone https://github.com/Nyahmii/Sal.git
+cd Sal
+npm install
+npm run build
+npx cap sync android
+```
+
+**Debug APK (testing only):**
+```bash
+cd android && ./gradlew assembleDebug
+# → android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+**Signed release APK (needed for OTA updates):** keep your keystore *outside* the repo and point Gradle at it with environment variables (`SAL_STORE_PW`, `SAL_KEY_PW`), then:
+```bash
+cd android && ./gradlew assembleRelease
+# → android/app/build/outputs/apk/release/app-release.apk
+```
+⚠️ Always sign releases with the **same keystore** and raise the **versionCode**, or phones won't accept the update.
+
+---
+
+## 💻 Development
+
+```bash
+npm run dev      # local dev server
+npm run build    # production build
+```
+
+---
+
+## 🤝 Contributing
+
+Fork → branch → commit → pull request. Ideas welcome: more diet tags, CSV export, more affirmations. 🤍
+
+## 📝 License
+
+MIT — see [LICENSE](./LICENSE).
