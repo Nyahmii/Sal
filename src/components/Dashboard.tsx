@@ -3,7 +3,8 @@ import SalFace from './SalFace';
 import TeethCard from './TeethCard';
 import FlowerWeek from './FlowerWeek';
 import { useState } from 'react';
-import type { DailyCheckIn, SleepLog, Movement, ToothLog } from '../types';
+import type { DailyCheckIn, SleepLog, Movement, ToothLog, ShowerLog } from '../types';
+import ShowerChecklist from './ShowerChecklist';
 import { getDailyAffirmation } from '../data/affirmations';
 import { checkInStreak, isMedDue } from '../utils/due';
 import { format } from 'date-fns';
@@ -24,6 +25,8 @@ interface DashboardProps {
   setSleepLogs: (value: SleepLog[] | ((prev: SleepLog[]) => SleepLog[])) => void;
   movements: Movement[];
   setMovements: (value: Movement[] | ((prev: Movement[]) => Movement[])) => void;
+  showers: ShowerLog[];
+  setShowers: (value: ShowerLog[] | ((prev: ShowerLog[]) => ShowerLog[])) => void;
   teeth: ToothLog[];
   setTeeth: (value: ToothLog[] | ((prev: ToothLog[]) => ToothLog[])) => void;
   profileName: string;
@@ -41,7 +44,7 @@ const moodEmojis = {
   bad: { emoji: '😢', label: 'Bad', color: 'bg-red-100 text-red-700 border-red-200' },
 };
 
-export default function Dashboard({ checkIns, setCheckIns, sleepLogs, setSleepLogs, movements, setMovements, teeth, setTeeth, profileName, meds, setMeds, intakes, setIntakes }: DashboardProps) {
+export default function Dashboard({ checkIns, setCheckIns, sleepLogs, setSleepLogs, movements, setMovements, showers, setShowers, teeth, setTeeth, profileName, meds, setMeds, intakes, setIntakes }: DashboardProps) {
   const [showCheckIn, setShowCheckIn] = useState(false);
   const [showSleep, setShowSleep] = useState(false);
   const [showMovement, setShowMovement] = useState(false);
@@ -344,6 +347,8 @@ export default function Dashboard({ checkIns, setCheckIns, sleepLogs, setSleepLo
         ) : (
           <p className="text-gray-400 text-sm">Tap "+ Check In" to log how you're feeling today!</p>
         )}
+
+        <ShowerChecklist showers={showers} setShowers={setShowers} />
       </div>
 
       {/* Sleep Tracker */}

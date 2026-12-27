@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocalStorage } from './hooks/useLocalStorage';
-import { Page, UserProfile, DailyCheckIn, SleepLog, Goal, Hobby, Movement, ToothLog } from './types';
+import { Page, UserProfile, DailyCheckIn, SleepLog, Goal, Hobby, Movement, ToothLog, ShowerLog } from './types';
 import Layout from './components/Layout';
 import Dashboard from './components/Dashboard';
 import GoalsPage from './components/GoalsPage';
@@ -13,6 +13,7 @@ import StatsPage from './components/StatsPage';
 import Onboarding from './components/Onboarding';
 import LockScreen from './components/LockScreen';
 import { TEETH_KEY } from './utils/teeth';
+import { SHOWERS_KEY } from './utils/showers';
 import BackupReminder from './components/BackupReminder';
 import { hasPin } from './services/appLock';
 import { syncWidget } from './services/widgetSync';
@@ -36,6 +37,7 @@ export default function App() {
   const [goals, setGoals] = useLocalStorage<Goal[]>('sal-goals', []);
   const [hobbies, setHobbies] = useLocalStorage<Hobby[]>('sal-hobbies', []);
   const [movements, setMovements] = useLocalStorage<Movement[]>('sal-movements', []);
+  const [showers, setShowers] = useLocalStorage<ShowerLog[]>(SHOWERS_KEY, []);
   const [teeth, setTeeth] = useLocalStorage<ToothLog[]>(TEETH_KEY, []);
   const [, refreshDay] = useState(0);
   
@@ -93,6 +95,8 @@ export default function App() {
             setSleepLogs={setSleepLogs}
             movements={movements}
             setMovements={setMovements}
+            showers={showers}
+            setShowers={setShowers}
             teeth={teeth}
             setTeeth={setTeeth}
             profileName={profile.name}
@@ -113,6 +117,7 @@ export default function App() {
             sleepLogs={sleepLogs}
             movements={movements}
             teeth={teeth}
+            showers={showers}
             goals={goals}
             hobbies={hobbies}
           />

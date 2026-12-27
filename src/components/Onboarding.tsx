@@ -16,7 +16,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
     },
     {
       title: "A petal a day",
-      content: "Log your mood, sleep, movement, meds, goals, brushing and flossing. Each daily check-in opens a petal on your weekly flower."
+      content: "Log your mood, sleep, movement, meds, goals, showers, brushing and flossing. Each daily check-in opens a petal on your weekly flower."
     },
     {
       title: "Let's get started!",

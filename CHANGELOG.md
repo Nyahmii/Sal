@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+
+- Added a shower checklist in the Daily Check-In: shower, body wash, hair wash and face wash. It saves on each tap, and yesterday can be filled in too
+- Added showers to Stats (yearly totals and a chart per month) and to History
+
 ## 1.2.0
 
 ### Added

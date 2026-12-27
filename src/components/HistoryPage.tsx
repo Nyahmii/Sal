@@ -1,25 +1,27 @@
 import { useState } from 'react';
-import { DailyCheckIn, SleepLog, Movement, Goal, Hobby, ToothLog } from '../types';
+import { DailyCheckIn, SleepLog, Movement, Goal, Hobby, ToothLog, ShowerLog } from '../types';
+import { SHOWER_ITEMS } from '../utils/showers';
 import { format, parseISO } from 'date-fns';
 import { sleepHours } from '../utils/sleep';
-import { Clock, Heart, Moon, Zap, Target, Smile } from 'lucide-react';
+import { Clock, Heart, Moon, Zap, Target, Smile, Droplets } from 'lucide-react';
 
 interface HistoryPageProps {
   checkIns: DailyCheckIn[];
   sleepLogs: SleepLog[];
   movements: Movement[];
   teeth: ToothLog[];
+  showers: ShowerLog[];
   goals: Goal[];
   hobbies: Hobby[];
 }
 
-type HistoryTab = 'checkins' | 'sleep' | 'movement' | 'teeth' | 'goals';
+type HistoryTab = 'checkins' | 'sleep' | 'movement' | 'teeth' | 'showers' | 'goals';
 
 const moodEmojis: Record<string, string> = {
   great: '😄', good: '😊', okay: '😐', low: '😔', bad: '😢'
 };
 
-export default function HistoryPage({ checkIns, sleepLogs, movements, teeth, goals }: HistoryPageProps) {
+export default function HistoryPage({ checkIns, sleepLogs, movements, teeth, showers, goals }: HistoryPageProps) {
   const [activeTab, setActiveTab] = useState<HistoryTab>('checkins');
 
   const tabs: { key: HistoryTab; label: string; icon: typeof Heart; count: number }[] = [
@@ -27,6 +29,7 @@ export default function HistoryPage({ checkIns, sleepLogs, movements, teeth, goa
     { key: 'sleep', label: 'Sleep', icon: Moon, count: sleepLogs.length },
     { key: 'movement', label: 'Movement', icon: Zap, count: movements.length },
     { key: 'teeth', label: 'Teeth', icon: Smile, count: teeth.length },
+    { key: 'showers', label: 'Showers', icon: Droplets, count: showers.length },
     { key: 'goals', label: 'Goals', icon: Target, count: goals.length },
   ];
 
@@ -150,6 +153,26 @@ export default function HistoryPage({ checkIns, sleepLogs, movements, teeth, goa
     );
   };
 
+  const renderShowers = () => {
+    if (showers.length === 0) return <EmptyState emoji="🚿" message="No showers yet. Check them off on Home!" />;
+    return (
+      <div className="space-y-3">
+        {showers.map(s => (
+          <div key={s.date} className="bg-white rounded-xl p-4 border border-gray-100 shadow-sm">
+            <p className="text-sm text-gray-400 mb-2">{format(parseISO(s.date), 'EEEE, MMM d, yyyy')}</p>
+            <div className="flex flex-wrap gap-2">
+              {SHOWER_ITEMS.map(({ key, label }) => (
+                <span key={key} className={`text-xs px-2 py-1 rounded-full ${s[key] ? 'bg-teal-100 text-teal-800' : 'bg-gray-100 text-gray-500'}`}>
+                  {s[key] ? '✓' : '○'} {label}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  };
+
   const renderGoals = () => {
     if (goals.length === 0) return <EmptyState emoji="🎯" message="No goals set yet. Create your first goal!" />;
     return (
@@ -219,6 +242,7 @@ export default function HistoryPage({ checkIns, sleepLogs, movements, teeth, goa
       {activeTab === 'sleep' && renderSleep()}
       {activeTab === 'movement' && renderMovement()}
       {activeTab === 'teeth' && renderTeeth()}
+      {activeTab === 'showers' && renderShowers()}
       {activeTab === 'goals' && renderGoals()}
     </div>
   );
