@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0
+
+- Shower is now one tap in its own card on Home, next to the Sleep Tracker. Showers already logged are kept
+- Removed body wash, hair wash and face wash
+
 ## 1.3.0
 
 - Added a shower checklist in the Daily Check-In: shower, body wash, hair wash and face wash. It saves on each tap, and yesterday can be filled in too

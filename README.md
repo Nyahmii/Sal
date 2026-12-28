@@ -17,7 +17,7 @@ Everything lives <b>only on your device</b>: no accounts, no tracking, no AI. �
 - 😴 **Sleep**, including interrupted nights
 - 🏃 **Movement**: walks, yoga, dance, stretching
 - 🎯 **Goals** with nested steps
-- 🚿 **Showers**: a small checklist in the daily check-in
+- 🚿 **Showers**: one tap a day
 - 🪥 **Teeth**: brush twice, floss once, checked off each day
 - 💊 **Medications**: flexible schedules and refill tracking
 - 🍽️ **Recipes** (optional tab)

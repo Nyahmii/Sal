@@ -4,7 +4,7 @@ import TeethCard from './TeethCard';
 import FlowerWeek from './FlowerWeek';
 import { useState } from 'react';
 import type { DailyCheckIn, SleepLog, Movement, ToothLog, ShowerLog } from '../types';
-import ShowerChecklist from './ShowerChecklist';
+import ShowerCard from './ShowerCard';
 import { getDailyAffirmation } from '../data/affirmations';
 import { checkInStreak, isMedDue } from '../utils/due';
 import { format } from 'date-fns';
@@ -347,8 +347,6 @@ export default function Dashboard({ checkIns, setCheckIns, sleepLogs, setSleepLo
         ) : (
           <p className="text-gray-400 text-sm">Tap "+ Check In" to log how you're feeling today!</p>
         )}
-
-        <ShowerChecklist showers={showers} setShowers={setShowers} />
       </div>
 
       {/* Sleep Tracker */}
@@ -446,6 +444,8 @@ export default function Dashboard({ checkIns, setCheckIns, sleepLogs, setSleepLo
           <p className="text-gray-400 text-sm">Track your sleep to build better rest habits!</p>
         )}
       </div>
+
+      <ShowerCard showers={showers} setShowers={setShowers} />
 
       {/* Movement Tracker */}
       <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">

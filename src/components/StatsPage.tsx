@@ -1,4 +1,4 @@
-import { SHOWERS_KEY, SHOWER_ITEMS, showerCounts } from '../utils/showers';
+import { SHOWERS_KEY, showerCount } from '../utils/showers';
 import { useState } from 'react';
 import {
   ResponsiveContainer,
@@ -125,8 +125,8 @@ export default function StatsPage() {
   });
   const moveMonth = MONTHS.map((name, mi) => ({ name, minutes: movements.filter(m => m.date && m.date.startsWith(yPrefix + '-' + pad(mi + 1))).reduce((a, m) => a + (m.duration || 0), 0) }));
   const moveByType = ['stretch', 'walk', 'yoga', 'dance', 'other'].map(t => ({ name: t, minutes: movements.filter(m => m.date && m.date.startsWith(yPrefix) && m.type === t).reduce((a, m) => a + (m.duration || 0), 0) }));
-  const showerYear = showerCounts(showers, yPrefix);
-  const showerMonth = MONTHS.map((name, mi) => ({ name, ...showerCounts(showers, yPrefix + '-' + pad(mi + 1)) }));
+  const showerYear = showerCount(showers, yPrefix);
+  const showerMonth = MONTHS.map((name, mi) => ({ name, showers: showerCount(showers, yPrefix + '-' + pad(mi + 1)) }));
   const moodCounts = ['great', 'good', 'okay', 'low', 'bad'].map(mood => ({ name: mood, value: checkIns.filter(c => c.mood === mood && c.date && c.date.startsWith(yPrefix)).length })).filter(x => x.value > 0);
   const teethYear = teethRates(teeth, new Date(year, 0, 1), new Date(year, 11, 31));
   const teethMonth = MONTHS.map((name, mi) => {
@@ -292,24 +292,15 @@ export default function StatsPage() {
         </div>
       </Card>
       <Card title="🚿 Showers per month">
-        <div className="grid grid-cols-4 gap-2 mb-3 text-center">
-          {SHOWER_ITEMS.map(({ key, plural }) => (
-            <div key={key}>
-              <p className="text-lg font-bold text-teal-600">{showerYear[key]}</p>
-              <p className="text-[10px] text-gray-500">{plural}</p>
-            </div>
-          ))}
-        </div>
+        <p className="text-sm text-gray-600 mb-3"><span className="text-lg font-bold text-teal-600">{showerYear}</span> {showerYear === 1 ? 'shower' : 'showers'} in {year}</p>
         <div className="h-52">
           <ResponsiveContainer>
-            <BarChart data={showerMonth} margin={{ top: 10, right: 8, left: -20, bottom: 0 }} barGap={1}>
+            <BarChart data={showerMonth} margin={{ top: 10, right: 8, left: -20, bottom: 0 }}>
               <ChartGrid />
               <XAxis dataKey="name" tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
               <YAxis allowDecimals={false} tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
               <Tooltip content={<SalTooltip />} />
-              <Legend wrapperStyle={{ fontSize: 10 }} />
-              <Bar dataKey="shower" name="Showers" fill={primary} radius={[6, 6, 2, 2]} maxBarSize={12} />
-              <Bar dataKey="hair" name="Hair washes" fill="#3f9fca" radius={[6, 6, 2, 2]} maxBarSize={12} />
+              <Bar dataKey="showers" name="Showers" fill={primary} radius={[6, 6, 2, 2]} maxBarSize={24} />
             </BarChart>
           </ResponsiveContainer>
         </div>

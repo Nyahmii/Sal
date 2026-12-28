@@ -91,9 +91,6 @@ export interface ToothLog {
 export interface ShowerLog {
   date: string;
   shower: boolean;
-  body: boolean;
-  hair: boolean;
-  face: boolean;
 }
 
 export interface UserProfile {

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { DailyCheckIn, SleepLog, Movement, Goal, Hobby, ToothLog, ShowerLog } from '../types';
-import { SHOWER_ITEMS } from '../utils/showers';
+import { showerDays } from '../utils/showers';
 import { format, parseISO } from 'date-fns';
 import { sleepHours } from '../utils/sleep';
 import { Clock, Heart, Moon, Zap, Target, Smile, Droplets } from 'lucide-react';
@@ -29,7 +29,7 @@ export default function HistoryPage({ checkIns, sleepLogs, movements, teeth, sho
     { key: 'sleep', label: 'Sleep', icon: Moon, count: sleepLogs.length },
     { key: 'movement', label: 'Movement', icon: Zap, count: movements.length },
     { key: 'teeth', label: 'Teeth', icon: Smile, count: teeth.length },
-    { key: 'showers', label: 'Showers', icon: Droplets, count: showers.length },
+    { key: 'showers', label: 'Showers', icon: Droplets, count: showerDays(showers).length },
     { key: 'goals', label: 'Goals', icon: Target, count: goals.length },
   ];
 
@@ -154,19 +154,14 @@ export default function HistoryPage({ checkIns, sleepLogs, movements, teeth, sho
   };
 
   const renderShowers = () => {
-    if (showers.length === 0) return <EmptyState emoji="🚿" message="No showers yet. Check them off on Home!" />;
+    const days = showerDays(showers);
+    if (days.length === 0) return <EmptyState emoji="🚿" message="No showers yet. Check one off on Home!" />;
     return (
       <div className="space-y-3">
-        {showers.map(s => (
-          <div key={s.date} className="bg-white rounded-xl p-4 border border-gray-100 shadow-sm">
-            <p className="text-sm text-gray-400 mb-2">{format(parseISO(s.date), 'EEEE, MMM d, yyyy')}</p>
-            <div className="flex flex-wrap gap-2">
-              {SHOWER_ITEMS.map(({ key, label }) => (
-                <span key={key} className={`text-xs px-2 py-1 rounded-full ${s[key] ? 'bg-teal-100 text-teal-800' : 'bg-gray-100 text-gray-500'}`}>
-                  {s[key] ? '✓' : '○'} {label}
-                </span>
-              ))}
-            </div>
+        {days.map(s => (
+          <div key={s.date} className="bg-white rounded-xl p-4 border border-gray-100 shadow-sm flex items-center justify-between gap-3">
+            <p className="text-sm text-gray-400">{format(parseISO(s.date), 'EEEE, MMM d, yyyy')}</p>
+            <span className="text-xs px-2 py-1 rounded-full bg-teal-100 text-teal-800">✓ Shower</span>
           </div>
         ))}
       </div>
