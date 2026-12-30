@@ -94,7 +94,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
         </div>
 
         <p className="text-center text-gray-400 text-sm mt-4">
-          Sal — Your Wellness Companion
+          Sal · Your Wellness Companion
         </p>
       </div>
     </div>

@@ -91,4 +91,4 @@ Fork → branch → commit → pull request. Ideas welcome: more diet tags, CSV 
 
 ## 📝 License
 
-MIT — see [LICENSE](./LICENSE).
+MIT (see [LICENSE](./LICENSE)).

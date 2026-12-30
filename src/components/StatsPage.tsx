@@ -175,10 +175,10 @@ export default function StatsPage() {
       >
         <div className="flex items-center justify-between">
           <button onClick={() => setYear(y => y - 1)} className="text-teal-600"><ChevronLeft size={20} /></button>
-          <h2 className="text-lg font-semibold text-teal-800">📊 Scoreboard — {year}</h2>
+          <h2 className="text-lg font-semibold text-teal-800">📊 Scoreboard ({year})</h2>
           <button onClick={() => setYear(y => Math.min(nowY, y + 1))} className={'text-teal-600 ' + (year >= nowY ? 'opacity-30' : '')}><ChevronRight size={20} /></button>
         </div>
-        <p className="text-xs text-teal-700 mt-1">Your whole year at a glance — goals, habits, sleep, movement, meds, teeth & showers.</p>
+        <p className="text-xs text-teal-700 mt-1">Your whole year at a glance: goals, habits, sleep, movement, meds, teeth & showers.</p>
       </div>
       <div className="grid grid-cols-3 gap-2">
         {[
@@ -195,7 +195,7 @@ export default function StatsPage() {
           </div>
         ))}
       </div>
-      <Card title="🗓️ Year heatmap — check-ins, movement, meds + teeth">
+      <Card title="🗓️ Year heatmap: check-ins, movement, meds + teeth">
         <div className="overflow-x-auto pb-1">
           <div className="grid gap-[3px]" style={{ gridTemplateRows: 'repeat(7, 10px)', gridAutoFlow: 'column', gridTemplateColumns: 'repeat(' + Math.ceil(heatCells.length / 7) + ', 10px)' }}>
             {heatCells.map((s, i) => (<div key={i} title={s || ''} className={'rounded-[2px] ' + (s ? heatCls(heatVal(s)) : 'bg-transparent')} style={{ width: 10, height: 10 }} />))}
